@@ -41,3 +41,7 @@ Outbound syncs are created by copying an existing sync to this plugin (Outbound 
 
 - Excel has no change events. Rows deleted from a file only disappear after a Full Refresh.
 - `selected_file` is a file identifier from a dynamic dropdown. Copy it from a sync created in the UI.
+- Consumer UDTFs in the `UDFS` schema take `CONNECTION_PARAMETERS` first. `FILE_URL` is a SharePoint or OneDrive link (a `site_id|drive_id|file_id` identifier also works). `SHEET_NAME` defaults to the first visible sheet.
+  - `READ_SHEET(CONNECTION_PARAMETERS, FILE_URL, SHEET_NAME, HEADER_ROW)` returns one `RECORD` object per non-empty row. Works on `.xlsx`, `.xlsm` and CSV files (`SHEET_NAME` is ignored for CSV).
+  - `WRITE_SHEET(CONNECTION_PARAMETERS, FILE_URL, RECORD, SHEET_NAME, INCLUDE_HEADERS, HEADING_ORDER, CLEAR_SHEET)` writes `.xlsx` and `.xlsm` only and returns one summary `RECORD`. Call it `OVER (PARTITION BY 1 ORDER BY <col>)` so every row lands in one write. Pass the connection object from `PLUGIN.PLUGIN_CONNECTION('<connection_slug>')` resolved once in a CTE; passing the slug only compiles for a single input row. Column order defaults to the key order of the first record.
+- **Before running** `WRITE_SHEET`: `CLEAR_SHEET` defaults to `true`, which clears the worksheet before writing, so existing data is lost. Show the user the workbook, worksheet and row count. Confirm with the user before using it.
