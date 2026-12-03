@@ -19,9 +19,9 @@ Look up directions, outbound strategies and stream strategies from the installed
 
 ## Outbound
 
-**Sync parameters** (`SYNC_PARAMETERS`): None. Contacts is the only target.
+**Sync parameters** (`SYNC_PARAMETERS`): None.
 
-**Field mappings**: `field_mapping_selector`, with standard and custom contact fields. Create and Upsert need `email` mapped. Update and Delete match a contact by the ID the sync recorded, a mapped `id` (Contact ID, match only), or `email`.
+**Field mappings**: `field_mapping_selector`. Create and Upsert need `email` mapped.
 
 **Before running**: `Delete` permanently deletes contacts in ActiveCampaign. Show the user which contacts will be affected. Confirm with the user before using it.
 
