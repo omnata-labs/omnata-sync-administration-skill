@@ -31,6 +31,8 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `hubspot.md` | Hubspot |
 | `infor_datalake.md` | Infor Datalake |
 | `jira.md` | Jira |
+| `klaviyo.md` | Klaviyo |
+| `linear.md` | Linear |
 | `linkedin_ads.md` | LinkedIn Ads |
 | `mailgun.md` | Mailgun |
 | `marketo.md` | Marketo |

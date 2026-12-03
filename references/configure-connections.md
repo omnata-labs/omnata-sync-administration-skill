@@ -67,11 +67,11 @@ Then this reference covers: preflight checks, starting the connection, adding cr
 
 **Where CoCo is running.** Before offering choices, work out whether this is CoCo Desktop or CoCo in Snowsight, from the tools available in the session. Some options only exist in Desktop:
 
-| Capability | CoCo Desktop | CoCo in Snowsight |
-|---|---|---|
-| Run SQL | Yes | Yes |
-| Shell commands (`bash`, `!` prefix), `cortex secret`, `snow` CLI | Yes | Assume no |
-| Agentic browser (`open_browser`, `browser_evaluate`) | Yes | Assume no |
+| Capability | CoCo Desktop | CoCo in Snowsight | Claude or another client through a Snowflake MCP server |
+|---|---|---|---|
+| Run SQL | Yes | Yes | Through the MCP SQL execution tool; it may be read-only (see "Where you are running" in `SKILL.md`) |
+| Shell commands (`bash`, `!` prefix), `cortex secret`, `snow` CLI | Yes | Assume no | No |
+| Agentic browser (`open_browser`, `browser_evaluate`) | Yes | Assume no | No |
 
 If a tool isn't available, don't offer the option that needs it. In Snowsight, that means: sensitive values always use the template, and OAuth login always uses the user's own browser with copy and paste. Check the available tools at run time rather than assuming.
 

@@ -1,12 +1,29 @@
 ---
 name: omnata-sync
-description: "Manage, monitor and configure Omnata Sync Engine syncs (a Snowflake Native App); runs a local preview script and reads public status pages. Use when the user asks about Omnata sync status, health, failed syncs, sync errors, run history, failed, stuck or delayed records, inbound data freshness, connections, or warehouse cost and credits; wants to troubleshoot a sync; wants CoCo to set up connections and syncs end to end (including bulk streams from a file); wants to edit or re-authenticate a connection; asks where inbound data lands (storage location); wants branching, test vs production, or to copy config between branches; or wants to run, pause, delete or clean up syncs and connections. Triggers: omnata, omnata sync status, omnata sync failures, configure omnata sync, create omnata connection, CONFIGURE_OMNATA_INBOUND_SYNC, CONFIGURE_OMNATA_OUTBOUND_SYNC, BEGIN_CONNECTION_CREATION, omnata storage location, delete omnata sync, first sync after installing a plugin."
+description: "Manage, monitor and configure Omnata Sync Engine syncs (a Snowflake Native App); may run a local preview script and read public status pages. Use when the user asks about Omnata sync status, health, failed syncs, sync errors, run history, failed, stuck or delayed records, inbound data freshness, connections, or warehouse cost and credits; wants to troubleshoot a sync; wants CoCo to set up connections and syncs end to end (including bulk streams from a file); wants to edit or re-authenticate a connection; asks where inbound data lands (storage location); wants branching, test vs production, or to copy config between branches; or wants to run, pause, delete or clean up syncs and connections. Works in CoCo or Claude via Snowflake MCP. Triggers: omnata, omnata sync status, omnata sync failures, configure omnata sync, create omnata connection, CONFIGURE_OMNATA_INBOUND_SYNC, CONFIGURE_OMNATA_OUTBOUND_SYNC, BEGIN_CONNECTION_CREATION, omnata storage location, delete omnata sync, first sync after installing a plugin."
 license: Apache-2.0
 ---
 
 # Omnata Sync Engine
 
 This skill helps you monitor Omnata Sync Engine syncs running inside Snowflake, and make changes to them. Monitoring reads `OMNATA_SYNC_ENGINE.DATA_VIEWS`. Changes go through the app's `API` procedures: creating and editing connections; creating, configuring, running, pausing and deleting syncs; and record-level actions.
+
+## Where you are running
+
+Before the first call, check which tools this session has, and adapt. Ask the user only if the tools don't make it clear. The references say "CoCo"; read that as you, whichever client you run in.
+
+| Environment | How to tell | Run SQL with |
+|---|---|---|
+| CoCo Desktop | A built-in SQL tool plus a shell (`bash`) | The built-in SQL tool |
+| CoCo in Snowsight | A built-in SQL tool, no shell | The built-in SQL tool |
+| Claude or another client through a Snowflake MCP server | Snowflake tools come from an MCP server, for example a SQL execution tool (`SYSTEM_EXECUTE_SQL` type) | The MCP SQL execution tool |
+
+Through a Snowflake MCP server:
+- **SQL may be read-only.** The SQL execution tool is read-only by default, and an account parameter can force it. Monitoring works. `CALL`s to `API` procedures that change things can be rejected. If one is, explain that in plain language, in the user's language, and give the user the SQL to run in a Snowsight worksheet. They can also ask their admin for an MCP server whose SQL tool allows writes, under a least-privileged role.
+- **Read each result from the call itself.** Each tool call may run in its own session, so `RESULT_SCAN(LAST_QUERY_ID())` may return nothing. Read the OBJECT the call returns directly. If it is unreadable, check the outcome with a follow-up query on `DATA_VIEWS` instead.
+- **No shell, local scripts or browser.** Skip `cortex secret`, the `snow` CLI, `scripts/render_storage_location.py` and the agentic browser. Secrets go through the Omnata UI or the template route in `references/configure-connections.md`. Build storage location previews by reading the plan yourself.
+- **Results leave Snowflake.** Query results go to the MCP client and its model provider. Before reading record-level data (failed records, `LAST_RESULT` payloads), tell the user, and prefer counts and error text over full records.
+- **Questions.** If there is no question tool, ask in the chat and wait for the answer.
 
 ## Warnings
 
