@@ -31,3 +31,5 @@ Follow `configure-connections.md`. Both methods use the OAuth password grant, wi
 
 - If `workload_planner` fails with read timeouts, raise the `workload_read_timeout_seconds` tuning parameter (default 180).
 - `OAuth (Password-Realm)` needs network access to both the API and token hosts. `OAuth (Password)` needs only the API host.
+- A UKG read that still fails after retries fails the stream (it is no longer skipped). This covers `employees`, the timecard audit, and timecard and schedule change detection. Treat it as a UKG-side or connectivity issue and rerun.
+- Consumer UDTF `DATA_MULTI_READ(CONNECTION_PARAMETERS, SELECT_ARRAY, FROM_OBJECT, WHERE_ARRAY, RESULT_COUNT, RESULT_INDEX, OPTIONS, SORT_BY, GROUP_BY)` calls the UKG multi-read API directly. Arguments after `FROM_OBJECT` default to NULL. It returns one row per child with `RAW_CHILD` and `METADATA` objects.
