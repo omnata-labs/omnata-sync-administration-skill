@@ -7,6 +7,11 @@
 
 Look up directions, outbound strategies and stream strategies from the installed apps first ("Plugin capabilities come from the installed apps" in `configure-syncs.md`). Point the user to the plugin's `DOCS_URL` for explanations and setup.
 
+## Connection
+
+Follow `configure-connections.md`.
+- **Methods**: `Private App` and `Service Key`, both with the secret field `access_token`.
+
 ## Inbound
 
 **Sync parameters** (`SYNC_PARAMETERS`):
@@ -34,3 +39,4 @@ Outbound syncs are created by copying an existing sync to this plugin (Outbound 
 - Outbound uses HubSpot import jobs, so the private app needs the `crm.import` scope. Dates are formatted MM/DD/YYYY.
 - HubSpot doesn't bump last-modified dates on association changes, so incremental syncs with `include_associations` can miss association-only changes.
 - Whether checkbox values are stored as booleans or strings wasn't verified. Copy from a UI-created sync if unsure.
+- **Before running** `SINGLE_SEND_EMAIL`: it sends a real email. Show the user the email ID and recipient. Confirm with the user before using it.

@@ -25,3 +25,4 @@ Follow `configure-connections.md`.
 
 - Reconciliations are managed in the plugin's Streamlit app, not through sync parameters. It needs the `omnata_management` or `dynamics_reconciliation_management` application role.
 - The developer is Monitorial, so the FQN prefix is `MONITORIAL`, not `OMNATA`.
+- **Before running** `d365_discard_staging_batch`: it discards an open staging batch and everything it staged. Show the user the batch and its stream. Confirm with the user before using it.

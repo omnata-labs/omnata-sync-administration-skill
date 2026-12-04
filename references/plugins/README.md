@@ -31,6 +31,8 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `hubspot.md` | Hubspot |
 | `infor_datalake.md` | Infor Datalake |
 | `jira.md` | Jira |
+| `klaviyo.md` | Klaviyo |
+| `linear.md` | Linear |
 | `linkedin_ads.md` | LinkedIn Ads |
 | `mailgun.md` | Mailgun |
 | `marketo.md` | Marketo |
@@ -43,12 +45,15 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `netsuite.md` | NetSuite |
 | `notion.md` | Notion |
 | `paypal_braintree.md` | PayPal Braintree |
+| `pipedrive.md` | Pipedrive |
 | `postgresql.md` | PostgreSQL |
 | `questdb.md` | QuestDB |
+| `quickbooks.md` | QuickBooks Online (repo `plugin-quickbooks-online`) |
 | `reddit_ads.md` | Reddit Ads |
 | `salesforce.md` | Salesforce |
 | `sfmc.md` | Salesforce Marketing Cloud |
 | `shopify.md` | Shopify |
+| `sftp.md` | SFTP |
 | `slack.md` | Slack |
 | `stripe.md` | Stripe |
 | `typeform.md` | Typeform |

@@ -23,3 +23,5 @@ Look up directions, outbound strategies and stream strategies from the installed
 
 - Minute granularity with many grouping dimensions can produce millions of rows per day.
 - Different granularities need separate syncs.
+- The plugin shows as Anthropic in the UI and `DATA_VIEWS.PLUGIN`; the FQN stays `OMNATA__CLAUDE`.
+- **Before running** `CLAUDE_ADMIN_API_REQUEST`: POST and DELETE change the Anthropic organization. Show the user the method, path and body. Confirm with the user before using it.
