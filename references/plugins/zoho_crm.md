@@ -30,9 +30,11 @@ Outbound creates and changes records in Zoho CRM.
 
 **Sync parameters** (`SYNC_PARAMETERS`):
 - `module`: the target Zoho module.
-- `find_by` (Update and Upsert only, depends on `module`): the unique field used to match existing records.
+- `find_by` (Update, Upsert and Mirror, depends on `module`): the unique field used to match existing records.
 
-**Field mappings**: `field_mapping_selector`, with fields fetched for the chosen module. System-mandatory fields and the `find_by` field are required.
+**Field mappings**: `field_mapping_selector`, with fields fetched for the chosen module. System-mandatory fields and the `find_by` field are required. Delete takes only `module` and requires the `id` (Zoho Record ID) target field.
+
+**Before running**: Mirror deletes Zoho records that Omnata previously synced once they leave the source, and Delete removes the mapped record IDs. Deleted records go to the Zoho recycle bin and workflow rules aren't triggered. Show the user the module and the records affected. Confirm with the user before using it.
 
 Outbound syncs are created by copying an existing sync to this plugin (Outbound Step 1 in `configure-syncs.md`). If none exists, the user creates one in the Omnata UI first.
 
