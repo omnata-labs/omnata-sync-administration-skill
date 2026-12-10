@@ -34,6 +34,7 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `klaviyo.md` | Klaviyo |
 | `linear.md` | Linear |
 | `linkedin_ads.md` | LinkedIn Ads |
+| `mailchimp.md` | Mailchimp |
 | `mailgun.md` | Mailgun |
 | `marketo.md` | Marketo |
 | `meta_marketing.md` | Meta Marketing |
@@ -44,6 +45,7 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `mysql.md` | MySQL |
 | `netsuite.md` | NetSuite |
 | `notion.md` | Notion |
+| `okta.md` | Okta |
 | `paypal_braintree.md` | PayPal Braintree |
 | `pipedrive.md` | Pipedrive |
 | `postgresql.md` | PostgreSQL |
@@ -55,7 +57,9 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `shopify.md` | Shopify |
 | `sftp.md` | SFTP |
 | `slack.md` | Slack |
+| `square.md` | Square |
 | `stripe.md` | Stripe |
+| `twilio.md` | Twilio |
 | `typeform.md` | Typeform |
 | `ukg_pro_wfm.md` | UKG Pro WFM |
 | `wise.md` | Wise |
@@ -69,4 +73,4 @@ Stub pages only: `amazon-ads.md`, `azure-consumption.md`, `dynamics-365-ce.md`, 
 
 ## No reference page yet
 
-`approvalmax`, `attio`, `bom-weather-data`, `mrpeasy`, `payhero`, `pinterest-ads`. Copy parameters from a UI-created sync instead.
+`approvalmax`, `attio`, `bom-weather-data`, `mrpeasy`, `payhero`, `pinterest-ads`, `zoho_marketing_automation`. Copy parameters from a UI-created sync instead.

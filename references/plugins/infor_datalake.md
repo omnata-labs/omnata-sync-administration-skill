@@ -27,4 +27,5 @@ Follow `configure-connections.md`. Uses ION API credentials (the .ionapi file co
 ## Notes
 
 - `merge` storage enforces `HighestVariation` and keeps only the latest record version. `append` honours the chosen `variations`.
+- `reconciliation_api.set_reconciliation_run_failed_days(run_id, failed_days)` in the plugin app sets which days (an array of `YYYY-MM-DD` strings) the next resume of a reconciliation run reprocesses. It fails if the run is pending or running and doesn't change the run's status, so call `restart_reconciliation_run` afterwards. Requires the `infor_reconciliation_management` or `omnata_management` app role. **Before running** set_reconciliation_run_failed_days: it replaces the run's failed day list. Show the user the run and days. Confirm with the user before using it.
 - `table_category` option keys depend on the tenant's catalog. Query the form options or copy from a UI-created sync.

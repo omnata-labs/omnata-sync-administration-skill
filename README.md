@@ -47,6 +47,14 @@ Choose the method that matches how you use Cortex Code:
 - **[Option 2 — Cortex CLI](#option-2--cortex-cli)**
 - **[Option 3 — Snowsight Workspaces](#option-3--snowsight-workspaces)**
 
+The skill follows the open [Agent Skills](https://agentskills.io) format, so it also works in other agents:
+
+- **[Option 4: Claude Code](#option-4-claude-code)**
+- **[Option 5: Claude app (claude.ai and Claude Desktop)](#option-5-claude-app-claudeai-and-claude-desktop)**
+- **[Option 6: Other agents (Codex, Cursor, GitHub Copilot, Gemini CLI)](#option-6-other-agents-codex-cursor-github-copilot-gemini-cli)**
+
+> **Outside Cortex Code, the agent needs a way to run SQL in your Snowflake account.** Cortex Code has this built in. In other agents, connect a Snowflake MCP server (for example a [Snowflake managed MCP server](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp) with a SQL execution tool) using a role that has the Omnata Sync Engine application roles. Without it the skill can only explain, not query or act.
+
 ---
 
 ## Option 1 — CoCo Desktop
@@ -193,6 +201,55 @@ OMNATA_SYNC_SKILL git repository in <my_database>.<my_schema>.
 ```
 
 > **Staying on `main`:** If you prefer always-latest rather than pinned releases, use `branches/main` in place of `tags/<version>` in all paths above.
+
+---
+
+## Option 4: Claude Code
+
+Clone the skill into your personal skills folder (all projects) or a project's `.claude/skills/` folder (one project). The folder must be named `omnata-sync` to match the skill name.
+
+```bash
+git clone --branch v<version> https://github.com/omnata-labs/omnata-sync-administration-skill \
+  ~/.claude/skills/omnata-sync
+```
+
+Start a new session and verify with:
+
+```
+Do you have the Omnata Sync Administration skill?
+```
+
+Update with `git fetch --tags && git checkout v<new_version>` inside the skill folder.
+
+---
+
+## Option 5: Claude app (claude.ai and Claude Desktop)
+
+The Claude app runs skills in its code execution sandbox, so turn on code execution in **Settings → Capabilities** first.
+
+1. Download the release ZIP (**Source code (zip)**) from the [Releases page](https://github.com/omnata-labs/omnata-sync-administration-skill/releases)
+2. Unzip it, rename the folder to `omnata-sync`, and zip that folder again so `SKILL.md` sits directly inside `omnata-sync/`
+3. In Claude, open **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the ZIP
+4. Connect a Snowflake MCP server as a connector (see the note above), then verify:
+
+```
+Do you have the Omnata Sync Administration skill?
+```
+
+To update, delete the skill and upload the new release ZIP the same way.
+
+---
+
+## Option 6: Other agents (Codex, Cursor, GitHub Copilot, Gemini CLI)
+
+Most agents that support Agent Skills read the shared `.agents/skills/` folder (project) or `~/.agents/skills/` (personal). Check your agent's documentation if it uses a different folder.
+
+```bash
+git clone --branch v<version> https://github.com/omnata-labs/omnata-sync-administration-skill \
+  ~/.agents/skills/omnata-sync
+```
+
+Start a new session, connect your Snowflake MCP server, and ask the verification question above.
 
 ---
 

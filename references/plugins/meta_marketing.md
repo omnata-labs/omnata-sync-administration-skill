@@ -17,8 +17,21 @@ Look up directions, outbound strategies and stream strategies from the installed
 
 **Streams**: depend on `reporting_mode`. Standard mode has a fixed list of metric and entity streams, such as `campaign_performance` and `campaigns`. Custom mode gives exactly one stream, named from the level and breakdowns. Nothing is listed until `custom_metrics` is set. Primary keys and cursors are source-defined.
 
+## Outbound
+
+**Sync parameters** (`SYNC_PARAMETERS`):
+- `ad_account` (required): the ad account that owns the audience.
+- `audience` (required): a customer list (CUSTOM) audience. A new one can be created from the Omnata UI; it's created on the first run and found by name after that.
+- `values_prehashed` (default false): set true only if mapped values are already SHA-256 hashed. Otherwise values are normalised and hashed before leaving Snowflake.
+
+**Field mappings**: `field_mapping_selector`. At least one identifier (`EMAIL`, `PHONE`, `MADID` or `EXTERN_ID`) must be mapped or the sync fails. `MADID` and `EXTERN_ID` are sent unhashed.
+
+**Before running**: outbound syncs send people's personal data (hashed) to Meta, and Mirror removes audience members whose rows leave the source. Show the user the mapped columns and the audience. Confirm with the user before using it.
+
+Outbound syncs are created by copying an existing sync to this plugin (Outbound Step 1 in `configure-syncs.md`). If none exists, the user creates one in the Omnata UI first.
+
 ## Notes
 
 - One sync holds one custom report. Several custom reports need several syncs.
 - Changing `custom_level` or `custom_breakdowns` changes the stream name and grain, which creates a new destination table.
-- The connection uses the read-only ads_read scope.
+- Inbound needs the ads_read scope. Outbound also needs ads_management, which is checked when the sync is configured or run, not when the connection is created.
