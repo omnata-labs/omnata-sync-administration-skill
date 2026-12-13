@@ -31,3 +31,4 @@ Follow `configure-connections.md`. Both methods use the OAuth password grant, wi
 
 - If `workload_planner` fails with read timeouts, raise the `workload_read_timeout_seconds` tuning parameter (default 180).
 - `OAuth (Password-Realm)` needs network access to both the API and token hosts. `OAuth (Password)` needs only the API host.
+- `timecard_spans_bulk_reads` tuning parameter (default false) reads the `timecard_spans` backfill through UKG bulk export. Changing it changes the stream's row ids, so run a full refresh of `timecard_spans` afterwards. Keep `bulk_export_concurrency` at 1 unless UKG has raised the per-user limit (error WCO-127012).

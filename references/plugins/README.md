@@ -26,10 +26,12 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `dynamics_365_synapse_link.md` | Microsoft Dynamics 365 Synapse Link |
 | `entra_id.md` | Microsoft Entra ID |
 | `github.md` | GitHub |
+| `gitlab.md` | GitLab |
 | `google_ads.md` | Google Ads |
 | `google_sheets.md` | Google Sheets |
 | `hubspot.md` | Hubspot |
 | `infor_datalake.md` | Infor Datalake |
+| `intercom.md` | Intercom |
 | `jira.md` | Jira |
 | `klaviyo.md` | Klaviyo |
 | `linear.md` | Linear |
