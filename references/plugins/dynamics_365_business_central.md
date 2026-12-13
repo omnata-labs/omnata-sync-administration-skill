@@ -26,3 +26,4 @@ Look up directions, outbound strategies and stream strategies from the installed
 - Use `Full Refresh` for entities where deletes matter (for example accounts, currencies, employees). Deletes aren't captured incrementally.
 - Unsupported endpoints: timeRegistrationEntries, subscriptions, picture, documentAttachment, pdfDocument.
 - The developer is Monitorial, so the FQN prefix is `MONITORIAL`, not `OMNATA`.
+- A run that couldn't fully load a company or record is reported as errored, with a summary of the affected records. Records loaded without some child records are retried on the next sync.

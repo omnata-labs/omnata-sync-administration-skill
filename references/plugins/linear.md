@@ -27,3 +27,7 @@ Follow `configure-connections.md`.
 **Before running**: outbound syncs create and change issues and comments in Linear. Confirm with the user before running.
 
 Outbound syncs are created by copying an existing sync to this plugin (Outbound Step 1 in `configure-syncs.md`). If none exists, the user creates one in the Omnata UI first.
+
+## Notes
+
+- Consumer UDF `RATE_LIMIT_STATE(CONNECTION_PARAMETERS)` returns the current Linear request and complexity limits (limit, remaining, reset) as an object keyed by header name. Each call uses one request.
