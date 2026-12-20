@@ -16,8 +16,11 @@ Directions and outbound strategies aren't listed here. Look them up in `DATA_VIE
 | `aerobotics.md` | Aerobotics |
 | `aircall.md` | Aircall |
 | `airtable.md` | Airtable |
+| `asana.md` | Asana |
 | `bamboohr.md` | BambooHR |
+| `basecamp.md` | Basecamp |
 | `claude.md` | Claude |
+| `clickup.md` | ClickUp |
 | `clockify.md` | Clockify |
 | `confluence.md` | Confluence |
 | `contentful.md` | Contentful |
